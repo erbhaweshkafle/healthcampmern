@@ -2,8 +2,8 @@ import axios from "axios";
 import useAuthStore from "../providers/context/useAuthStore";
 
 // This looks at your .env file. If .env is missing, it defaults to your local setup.
-export const baseURL = import.meta.env.VITE_API_URL || "http://localhost:3000/api/v1";
-export const frontURL = window.location.origin;  
+export const baseURL = import.meta.env.VITE_API_URL || "http://173.212.234.49:3000/api/v1";
+export const frontURL = window.location.origin;
 
 export default axios.create({
   baseURL: baseURL,

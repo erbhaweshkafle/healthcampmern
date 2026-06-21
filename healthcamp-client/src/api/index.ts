@@ -1,13 +1,16 @@
 import axios from "axios";
 import useAuthStore from "../providers/context/useAuthStore";
 
-// Replace the hardcoded IPs with your .env variable or localhost
-export const baseURL = import.meta.env.VITE_API_URL || "http://localhost:3000/api/v1";
-export const frontURL = "http://localhost:5173"; 
+// Uses the .env variable, or defaults to the Contabo IP if missing
+export const baseURL = import.meta.env.VITE_API_URL || "http://173.212.234.49:3000/api/v1";
+
+// Dynamically gets the current website URL (so it works locally AND on Contabo!)
+export const frontURL = window.location.origin; 
 
 export default axios.create({
   baseURL: baseURL,
 });
+
 
 export const axiosPrivateInstance = axios.create({
   baseURL,
